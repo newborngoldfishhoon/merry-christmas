@@ -566,66 +566,59 @@ body,
   overflow: hidden;
 }
 
-.snow-note-flake {
+.snow-note-dot {
   position: absolute;
   top: -10%;
-  color: rgba(235, 246, 255, 0.85);
-  text-shadow: 0 0 8px rgba(200, 230, 255, 0.7);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, rgba(215, 236, 255, 0) 74%);
   animation-name: snowFallNote;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
 
-.snowy-note-card {
+.editorial-note {
   position: relative;
-  max-width: 440px;
+  max-width: 480px;
   width: 100%;
-  padding: 28px 26px;
-  border-radius: 26px;
-  background: linear-gradient(
-    145deg,
-    rgba(235, 245, 255, 0.2) 0%,
-    rgba(180, 210, 245, 0.1) 55%,
-    rgba(255, 255, 255, 0.16) 100%
-  );
-  border: 1.5px solid rgba(230, 244, 255, 0.46);
-  backdrop-filter: blur(16px);
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.55),
-    0 0 36px rgba(190, 225, 255, 0.24),
-    inset 0 1px 2px rgba(255, 255, 255, 0.45);
-}
-
-.snowy-note-crest {
-  display: inline-flex;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 242, 200, 0.55);
-  color: #fff6d6;
-  margin-bottom: 14px;
-  box-shadow: 0 0 18px rgba(255, 230, 160, 0.35);
+  text-align: center;
 }
 
-.snowy-note-wish {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.25rem, 2.8vw, 1.7rem);
-  font-weight: 600;
+.editorial-star {
+  margin-bottom: 16px;
+  filter: drop-shadow(0 0 12px rgba(255, 224, 130, 0.65));
+}
+
+.editorial-wish {
+  font-family: 'Playfair Display', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.3rem, 3vw, 1.85rem);
+  line-height: 1.5;
+  letter-spacing: 0.015em;
+  color: #f6f8ff;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.72);
+  margin: 0 0 20px;
+}
+
+.editorial-divider {
+  width: 84px;
+  height: 1px;
+  margin: 0 auto 16px;
+  background: linear-gradient(90deg, transparent, #f7cf6b, transparent);
+}
+
+.editorial-sign {
+  font-family: 'Playfair Display', 'Palatino Linotype', Georgia, serif;
   font-style: italic;
-  line-height: 1.4;
-  color: #f7fbff;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
-  margin-bottom: 14px;
-}
-
-.snowy-note-sign {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
-  color: #ffe7a3;
-  text-shadow: 0 0 16px rgba(255, 215, 110, 0.55);
+  font-size: clamp(0.95rem, 2vw, 1.12rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffe094;
+  text-shadow: 0 0 16px rgba(255, 215, 110, 0.45);
+  margin: 0;
 }
 
 @keyframes snowFallNote {

@@ -6,7 +6,6 @@ import {
   Play,
   RotateCcw,
   Smartphone,
-  Snowflake,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -27,12 +26,12 @@ const INITIAL_SNAPSHOT: TimelineSnapshot = {
   finished: false,
 };
 
-const FINALE_FLAKES = Array.from({ length: 24 }, (_, i) => ({
+const FINALE_FLAKES = Array.from({ length: 28 }, (_, i) => ({
   id: i,
-  left: `${(i * 4.3 + (i % 3) * 2) % 98}%`,
-  delay: `${(i * 0.45) % 4.5}s`,
-  duration: `${4.2 + (i % 4) * 1.1}s`,
-  size: `${10 + (i % 3) * 5}px`,
+  left: `${(i * 3.7 + (i % 3) * 1.8) % 98}%`,
+  delay: `${(i * 0.42) % 4.5}s`,
+  duration: `${4.5 + (i % 5) * 1.0}s`,
+  size: `${4 + (i % 4) * 2.5}px`,
 }));
 
 export default function App() {
@@ -239,34 +238,45 @@ export default function App() {
             </footer>
           )}
 
-          {/* Snowy Finale Note: Wishing You a Merry Christmas — By Khushi (no red button below) */}
+          {/* Starlit Editorial Snowy Finale Note — By Khushi */}
           {snapshot.finished && (
             <div className="finale-overlay">
               <div className="snow-note-flakes" aria-hidden="true">
                 {FINALE_FLAKES.map((f) => (
                   <span
                     key={f.id}
-                    className="snow-note-flake"
+                    className="snow-note-dot"
                     style={{
                       left: f.left,
+                      width: f.size,
+                      height: f.size,
                       animationDelay: f.delay,
                       animationDuration: f.duration,
-                      fontSize: f.size,
                     }}
-                  >
-                    ❄
-                  </span>
+                  />
                 ))}
               </div>
 
-              <div className="snowy-note-card">
-                <div className="snowy-note-crest">
-                  <Snowflake size={20} />
-                </div>
-                <p className="snowy-note-wish">
-                  Wishing you a Merry Christmas filled with warmth, joy &amp; magic
+              <div className="editorial-note">
+                <svg
+                  className="editorial-star"
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2L14.2 9.2L21.5 11.5L14.2 13.8L12 21L9.8 13.8L2.5 11.5L9.8 9.2L12 2Z"
+                    fill="#ffe79e"
+                    fillOpacity="0.92"
+                  />
+                </svg>
+                <p className="editorial-wish">
+                  May your Christmas sparkle with moments of warmth, laughter &amp; quiet magic.
                 </p>
-                <p className="snowy-note-sign">— By Khushi ❄️</p>
+                <div className="editorial-divider" aria-hidden="true" />
+                <p className="editorial-sign">With Love, Khushi</p>
               </div>
             </div>
           )}
