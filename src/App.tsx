@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { ChristmasAudioEngine } from './audio/christmasAudio';
 import { ChristmasWorld, TimelineSnapshot } from './scene/christmasWorld';
-import { CHAPTERS, TOTAL_DURATION } from './scene/timeline';
+import { CHAPTERS } from './scene/timeline';
 
 const INITIAL_SNAPSHOT: TimelineSnapshot = {
   time: 0,
@@ -154,8 +154,6 @@ export default function App() {
     worldRef.current?.restart();
   };
 
-  const progressPct = Math.min(100, (snapshot.time / TOTAL_DURATION) * 100);
-
   return (
     <div className={`preview-stage ${mobilePreview ? 'is-mobile-preview' : ''}`}>
       <div className={`device-shell ${mobilePreview ? 'mobile-frame' : ''}`}>
@@ -228,15 +226,6 @@ export default function App() {
               </button>
             </div>
           </header>
-
-          {/* Subtle Progress Line */}
-          {!snapshot.finished && (
-            <footer className="hud-bottom">
-              <div className="progress-track">
-                <div className="progress-fill" style={{ width: `${progressPct}%` }} />
-              </div>
-            </footer>
-          )}
 
           {/* Starlit Editorial Snowy Finale Note — By Khushi */}
           {snapshot.finished && (
